@@ -54,16 +54,13 @@
     .link:hover .icon { transform: translate(2px, -2px); }
     .actions .link:hover .icon { transform: translateY(3px); }
     .site-header { border-bottom: 1px solid var(--rule); }
-    .bar, nav, .brand, .github { display: flex; align-items: center; }
+    .bar, nav, .brand { display: flex; align-items: center; }
     .bar { min-height: 5.3rem; gap: 3.4rem; }
     .brand { gap: .7rem; margin-right: auto; white-space: nowrap; font-size: 1.35rem; letter-spacing: -.055em; font-weight: 700; }
     .mark { width: 2.22rem; height: 2.22rem; }
     nav { gap: clamp(1.1rem, 2.6vw, 2.7rem); }
-    nav a, .github { font-weight: 500; font-size: .97rem; padding-block: .75rem; }
+    nav a { font-weight: 500; font-size: .97rem; padding-block: .75rem; }
     nav a:hover { text-decoration: underline; text-underline-offset: .4em; }
-    .github { gap: .5rem; border: 1px solid #bfc6d0; padding: .61rem .92rem; border-radius: .58rem; }
-    .github:hover { border-color: currentColor; }
-    .github .out { width: .95rem; }
     .hero {
       display: grid; grid-template-columns: 43fr 57fr; align-items: center;
       padding-block: clamp(3rem, 5vw, 5rem) clamp(3.65rem, 5.6vw, 6rem);
@@ -120,9 +117,9 @@
     }
     @media (max-width: 760px) {
       .site-header .bar { flex-wrap: wrap; gap: 0; padding-top: 1rem; }
+      .site-header .brand { margin-inline: auto; }
       .brand { font-size: 1.18rem; gap: .45rem; }
       .mark { width: 2rem; }
-      .github { font-size: .87rem; padding: .5rem .65rem; }
       nav { order: 1; width: 100%; justify-content: space-between; gap: 0; margin-top: .5rem; }
       nav a { font-size: .92rem; padding-block: 1rem; }
       .hero, .split { grid-template-columns: 1fr; gap: 2rem; }
@@ -157,7 +154,7 @@
 </head>
 
 <body id="top">
-  <!-- Editing guide: The visible text and links are below. The artwork is at the end.
+  <!-- Editing guide: The visible text and links are below. The illustration is at the end.
        Copy an <article> for another location or a <details> block for a research topic.
        Add a section id and a matching link in the navigation for a new page section. -->
   <a class="skip" href="#main">Skip to content</a>
@@ -173,11 +170,6 @@
         <a href="#research">Research</a>
         <a href="#robocup">RoboCup</a>
       </nav>
-      <a class="github" href="https://github.com/LisTex-United">
-        <svg class="icon" aria-hidden="true"><use href="#github-mark"/></svg>
-        GitHub
-        <svg class="icon out" aria-hidden="true"><use href="#external"/></svg>
-      </a>
     </div>
   </header>
 
@@ -252,16 +244,16 @@
         </div>
         <div>
           <details open>
+            <summary>Whole-body manipulation</summary>
+            <p>Where should a humanoid stand to reach a cup at the back of a table? We study how to plan the steps, reach and grasp together, taking into account how the robot balances as it moves.</p>
+          </details>
+          <details>
+            <summary>Learning from physical interaction</summary>
+            <p>We train humanoids in simulation using human motion and examples of robots handling objects. We’re testing whether the same policy can adapt to different objects and tasks without retraining for each one.</p>
+          </details>
+          <details>
             <summary>Perception and navigation</summary>
-            <p>When someone asks for a cup from the kitchen, how does the robot find it? We combine room maps with camera images and depth measurements to locate objects and plan where to stand.</p>
-          </details>
-          <details>
-            <summary>Human–robot interaction</summary>
-            <p>When two guests speak in turn, the robot needs to keep track of who said what. We study how to connect voices to people in view and when to ask for clarification.</p>
-          </details>
-          <details>
-            <summary>Humanoid manipulation</summary>
-            <p>Picking up a cup means coordinating balance, reach and finger movement. We study how a humanoid can use visual feedback to adjust its approach and tell whether the cup is still in its hand.</p>
+            <p>We combine camera images, depth measurements and room maps to find objects and plan a path to them. At the table, the robot needs to distinguish a cup from the objects around it and find space for its fingers.</p>
           </details>
         </div>
       </div>
@@ -275,7 +267,7 @@
           <h2 id="robocup-title">RoboCup@Home</h2>
         </div>
         <div>
-          <p class="lead">RoboCup@Home tests service robots in a furnished apartment. We’re preparing for the 2027 season with tasks such as greeting visitors, following spoken instructions and moving objects between rooms.</p>
+          <p class="lead">RoboCup@Home tests service robots in a furnished apartment. We’re preparing for the 2027 season with tasks such as welcoming visitors, finding household items and moving objects between rooms.</p>
           <a class="link" href="https://athome.robocup.org/">Visit RoboCup@Home <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </div>
@@ -285,7 +277,6 @@
   <footer>
     <div class="wrap bar">
       <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#home-mark"/></svg> LisTex United</a>
-      <a class="link" href="https://github.com/LisTex-United">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       <a class="link" href="#top">Back to top <svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
     </div>
   </footer>
@@ -304,9 +295,6 @@
       </symbol>
       <symbol id="external" viewBox="0 0 24 24">
         <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="github-mark" viewBox="0 0 24 24">
-        <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.22-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.11 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.28c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/>
       </symbol>
       <!-- Landmarks for the two campuses. -->
       <symbol id="lisbon" viewBox="0 0 110 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
