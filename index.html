@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>LisTex United · RoboCup@Home</title>
+  <meta name="description" content="LisTex United is a RoboCup@Home team from Lisbon and Austin working on humanoid robots for everyday tasks at home.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%232444cf' d='M1 17 20 1l19 16v21H1z'/%3E%3Crect x='7' y='17' width='26' height='14' rx='7' fill='white'/%3E%3Cpath d='M15 23v2m10-2v2' stroke='%2313243e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    /* Site colors, type and spacing. No fonts, libraries or build tools required. */
+    :root {
+      --paper: #faf9f5;
+      --ink: #12233d;
+      --body: #415068;
+      --blue: #234cce;
+      --orange: #f56a39;
+      --rule: #d6dbe1;
+      --sky: #dae8ff;
+      --gutter: clamp(1.25rem, 6vw, 6.5rem);
+      --section: clamp(3.75rem, 7.6vw, 7.5rem);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    h2 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.02; letter-spacing: -.052em; }
+    h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); letter-spacing: -.045em; }
+    p { color: var(--body); font-size: clamp(1.05rem, 1.34vw, 1.24rem); line-height: 1.6; text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 6px; border-radius: 3px; }
+    svg { display: block; max-width: 100%; }
+    .wrap { width: min(100% - 2 * var(--gutter), 81rem); margin-inline: auto; }
+    .icon { width: 1.16em; height: 1.16em; flex: none; }
+    .skip { position: absolute; top: -10rem; left: 1rem; background: white; padding: 1rem; z-index: 1; }
+    .skip:focus { top: 1rem; }
+    .eyebrow {
+      display: flex; align-items: center; gap: .75rem; color: var(--blue); font-size: .77rem;
+      font-weight: 700; letter-spacing: .125em; line-height: 1.4; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; display: block; width: 1.9rem; height: 3px; background: var(--orange); }
+    .link, .button { display: inline-flex; align-items: center; gap: .65rem; font-size: 1rem; font-weight: 600; }
+    .link:hover { text-decoration: underline; text-underline-offset: .28em; }
+    .button { padding: 1rem 1.35rem; border-radius: .65rem; color: white; background: var(--blue); }
+    .button:hover { background: var(--ink); color: white; }
+    .button .icon, .link .icon { transition: transform .2s; }
+    .button:hover .icon { transform: translateY(3px); }
+    .link:hover .icon { transform: translate(2px, -2px); }
+    .actions .link:hover .icon { transform: translateY(3px); }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .bar, nav, .brand, .github { display: flex; align-items: center; }
+    .bar { min-height: 5.3rem; gap: 3.4rem; }
+    .brand { gap: .7rem; margin-right: auto; white-space: nowrap; font-size: 1.35rem; letter-spacing: -.055em; font-weight: 700; }
+    .mark { width: 2.22rem; height: 2.22rem; }
+    nav { gap: clamp(1.1rem, 2.6vw, 2.7rem); }
+    nav a, .github { font-weight: 500; font-size: .97rem; padding-block: .75rem; }
+    nav a:hover { text-decoration: underline; text-underline-offset: .4em; }
+    .github { gap: .5rem; border: 1px solid #bfc6d0; padding: .61rem .92rem; border-radius: .58rem; }
+    .github:hover { border-color: currentColor; }
+    .github .out { width: .95rem; }
+    .hero {
+      display: grid; grid-template-columns: 43fr 57fr; align-items: center;
+      padding-block: clamp(3rem, 5vw, 5rem) clamp(3.65rem, 5.6vw, 6rem);
+    }
+    .intro { position: relative; }
+    h1 {
+      font-size: clamp(5.2rem, 9.7vw, 9.15rem); line-height: .88; letter-spacing: -.059em;
+      margin: .205em 0 .23em -.045em;
+    }
+    h1 span { display: block; color: var(--blue); }
+    .intro p { max-width: 24em; font-size: clamp(1.1rem, 1.49vw, 1.42rem); line-height: 1.5; letter-spacing: -.016em; }
+    .actions { display: flex; align-items: center; gap: 1.7rem; flex-wrap: wrap; margin-top: 2rem; }
+    .scene { width: 104%; max-width: none; margin-left: -1%; }
+    .section { padding-block: var(--section); border-top: 1px solid var(--rule); }
+    .split { display: grid; grid-template-columns: 42fr 58fr; gap: 5%; }
+    .section h2 { margin-top: .38em; }
+    .lead { max-width: 35em; font-size: clamp(1.3rem, 2vw, 1.85rem); line-height: 1.42; letter-spacing: -.032em; color: var(--ink); }
+    .places { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+    .places article { display: flex; flex-direction: column; align-items: start; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+    .places svg.landmark { width: 6.8rem; height: 3.35rem; margin-bottom: 1rem; color: var(--blue); }
+    .places p { font-size: 1rem; margin: .4rem 0 .8rem; }
+    .places .link { margin-top: auto; color: var(--blue); font-size: .94rem; }
+    #team { background: white; }
+    #robot { background: var(--ink); color: white; border: 0; }
+    #robot .eyebrow { color: #afcaff; }
+    #robot p { color: #c9d4e8; margin-top: 1.4rem; max-width: 22em; }
+    .specs { display: grid; grid-template-columns: 40% 1fr; border-top: 1px solid #42536b; }
+    .specs dt { color: #afcaff; padding-right: .8rem; }
+    .specs dt, .specs dd { padding-block: 1.24rem; border-bottom: 1px solid #42536b; font-size: clamp(1rem, 1.28vw, 1.2rem); line-height: 1.45; overflow-wrap: anywhere; }
+    #research { border: 0; }
+    details { border-bottom: 1px solid var(--rule); }
+    details:first-child { border-top: 1px solid var(--rule); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; list-style: none; cursor: pointer; padding-block: 1.5rem; font-size: clamp(1.25rem, 1.9vw, 1.78rem); font-weight: 600; letter-spacing: -.035em; }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, details[open] summary { color: var(--blue); }
+    summary::after { content: "+"; font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--blue); }
+    details[open] summary::after { content: "−"; }
+    details p { padding: 0 2rem 1.65rem 0; max-width: 38em; }
+    #robocup { background: var(--sky); border-top: 0; }
+    #robocup .link { margin-top: 1.35rem; color: var(--blue); }
+    footer .bar { gap: 2rem; min-height: 7rem; }
+    footer .brand { font-size: 1.14rem; }
+    footer .mark { width: 1.9rem; }
+
+    @media (max-width: 920px) {
+      .bar { gap: 1.5rem; }
+      .hero { grid-template-columns: 45fr 55fr; }
+      .scene { width: 109%; margin-left: -4%; }
+      .actions { gap: 1.15rem; }
+      .button { padding: .95rem 1.05rem; }
+      .split { grid-template-columns: 40fr 60fr; }
+      .section h2 { font-size: 4.25vw; }
+      .places { gap: 1.3rem; }
+    }
+    @media (max-width: 760px) {
+      .site-header .bar { flex-wrap: wrap; gap: 0; padding-top: 1rem; }
+      .brand { font-size: 1.18rem; gap: .45rem; }
+      .mark { width: 2rem; }
+      .github { font-size: .87rem; padding: .5rem .65rem; }
+      nav { order: 1; width: 100%; justify-content: space-between; gap: 0; margin-top: .5rem; }
+      nav a { font-size: .92rem; padding-block: 1rem; }
+      .hero, .split { grid-template-columns: 1fr; gap: 2rem; }
+      .hero { padding-block: 2.7rem 2.15rem; gap: 1.6rem; }
+      h1 { font-size: clamp(4.65rem, 18.6vw, 7rem); }
+      .intro p { max-width: 29em; }
+      .actions { margin-top: 1.45rem; }
+      .scene { width: 100%; max-width: 32rem; margin-inline: auto; }
+      .section h2 { font-size: clamp(2rem, 9.5vw, 2.65rem); }
+      .places { margin-top: 2rem; }
+      .specs { grid-template-columns: 38% 1fr; }
+      footer .bar { flex-wrap: wrap; padding-block: 1.65rem; min-height: auto; gap: 1.25rem; }
+      footer .link { font-size: .94rem; }
+    }
+    @media (max-width: 500px) {
+      .places { grid-template-columns: 1fr; gap: 1.8rem; }
+      .places article { position: relative; padding-right: 5rem; }
+      .places svg.landmark { width: 4.65rem; position: absolute; right: 0; top: 1.2rem; }
+      footer .brand { width: 100%; }
+    }
+    @media (max-width: 360px) {
+      .button, .link { font-size: .89rem; }
+      .button { padding-inline: .86rem; }
+      .actions { gap: .8rem; }
+      nav a { font-size: .86rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- Editing guide: The visible text and links are below. The artwork is at the end.
+       Copy an <article> for another location or a <details> block for a research topic.
+       Add a section id and a matching link in the navigation for a new page section. -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <svg class="mark" aria-hidden="true"><use href="#home-mark"/></svg>
+        LisTex United
+      </a>
+      <nav aria-label="Sections">
+        <a href="#team">Team</a>
+        <a href="#robot">Robot</a>
+        <a href="#research">Research</a>
+        <a href="#robocup">RoboCup</a>
+      </nav>
+      <a class="github" href="https://github.com/LisTex-United">
+        <svg class="icon" aria-hidden="true"><use href="#github-mark"/></svg>
+        GitHub
+        <svg class="icon out" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Introduction. -->
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="intro">
+        <div class="eyebrow">RoboCup@Home &nbsp; / &nbsp; 2027</div>
+        <h1 id="title">LisTex <span>United</span></h1>
+        <p>We’re a robotics team from Lisbon and Austin teaching humanoid robots to help with everyday tasks at home.</p>
+        <div class="actions">
+          <a class="button" href="#team">Meet the team <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="link" href="#robot">Our robot <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+      </div>
+      <svg class="scene" viewBox="0 0 680 560" role="img" aria-label="Illustration of a humanoid robot reaching toward a mug in a sunny living room">
+        <use href="#at-home"/>
+      </svg>
+    </section>
+
+    <!-- Team and partner institutions. -->
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Our team</div>
+          <h2 id="team-title">Lisbon &amp; Austin</h2>
+        </div>
+        <div>
+          <p class="lead">LisTex United brings together researchers and students from Instituto Superior Técnico and The University of Texas at Austin. We develop the software in both cities and test our robots in a mock apartment in Austin.</p>
+          <div class="places">
+            <article>
+              <svg class="landmark" aria-hidden="true"><use href="#lisbon"/></svg>
+              <h3>Lisbon, Portugal</h3>
+              <p>Instituto Superior Técnico</p>
+              <a class="link" href="https://irsgroup.isr.tecnico.ulisboa.pt/">ISR Lisboa <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            </article>
+            <article>
+              <svg class="landmark" aria-hidden="true"><use href="#austin"/></svg>
+              <h3>Austin, Texas</h3>
+              <p>The University of Texas at Austin</p>
+              <a class="link" href="https://robotics.utexas.edu/">Texas Robotics <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            </article>
+          </div>
+          <!-- Add team profiles here. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Robot. Each row pairs a component with a description. -->
+    <section class="section" id="robot" aria-labelledby="robot-title">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Our robot</div>
+          <h2 id="robot-title">Booster T2</h2>
+          <p>Our humanoid sees the room from its head and waist. A camera at each wrist gives it a closer view as it reaches for an object.</p>
+        </div>
+        <dl class="specs">
+          <dt>Head and waist</dt><dd>RGB-D cameras for color and depth</dd>
+          <dt>Wrists</dt><dd>Two RGB cameras, one per hand</dd>
+          <dt>Hands</dt><dd>Revo2 dexterous hands</dd>
+          <dt>Onboard computer</dt><dd>NVIDIA Jetson Thor</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Research. Use "open" on the topic to show first. -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Research</div>
+          <h2 id="research-title">What we work on</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>Perception and navigation</summary>
+            <p>When someone asks for a cup from the kitchen, how does the robot find it? We combine room maps with camera images and depth measurements to locate objects and plan where to stand.</p>
+          </details>
+          <details>
+            <summary>Human–robot interaction</summary>
+            <p>When two guests speak in turn, the robot needs to keep track of who said what. We study how to connect voices to people in view and when to ask for clarification.</p>
+          </details>
+          <details>
+            <summary>Humanoid manipulation</summary>
+            <p>Picking up a cup means coordinating balance, reach and finger movement. We study how a humanoid can use visual feedback to adjust its approach and tell whether the cup is still in its hand.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competition. Add public videos and team papers here. -->
+    <section class="section" id="robocup" aria-labelledby="robocup-title">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Competition</div>
+          <h2 id="robocup-title">RoboCup@Home</h2>
+        </div>
+        <div>
+          <p class="lead">RoboCup@Home tests service robots in a furnished apartment. We’re preparing for the 2027 season with tasks such as greeting visitors, following spoken instructions and moving objects between rooms.</p>
+          <a class="link" href="https://athome.robocup.org/">Visit RoboCup@Home <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#home-mark"/></svg> LisTex United</a>
+      <a class="link" href="https://github.com/LisTex-United">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="link" href="#top">Back to top <svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- Inline artwork. Everything above works without JavaScript or external assets. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="home-mark" viewBox="0 0 40 40">
+        <path fill="var(--blue)" d="M1 18Q1 16 4 14L18 2Q20 0 22 2L36 14Q39 16 39 18V34Q39 38 35 38H5Q1 38 1 34Z"/>
+        <rect x="7" y="17" width="26" height="14" rx="7" fill="white"/>
+        <path d="M15 23v2m10-2v2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="34" cy="6" r="4" fill="var(--orange)"/>
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="github-mark" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.22-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.11 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.28c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/>
+      </symbol>
+      <!-- Landmarks for the two campuses. -->
+      <symbol id="lisbon" viewBox="0 0 110 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="57" cy="21" r="12" fill="#ff895a" stroke="none"/>
+        <path d="M3 35h104M24 44V7h5v37M81 44V7h5v37M3 31Q18 27 24 8M29 8Q55 49 81 8M86 8q6 19 21 23M12 28v7m6-13v13m19-16v16m9-9v9m9-7v7m9-9v9m9-16v16m19-13v13m6-7v7M4 44h14m17 0h39m18 0h13M15 50h32m26 0h22"/>
+      </symbol>
+      <symbol id="austin" viewBox="0 0 110 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="78" cy="23" r="12" fill="#ff895a" stroke="none"/>
+        <path d="M2 44h106M6 43V32h11V21h10v12h7v-9h8v20M43 35h3V12h-2l4-5h6l4 5h-2v23h3v9m-15-32h14m-12 10h10m-5 4v9m9-3h9v-6l4 3 4-3v18m4 0V33h7v-9h8v15h8v5M12 50h46m11 0h26"/>
+        <circle cx="51" cy="17" r="2"/>
+      </symbol>
+      <clipPath id="view">
+        <path d="M258 345V204a174 174 0 0 1 348 0v141Z"/>
+      </clipPath>
+      <g id="spark">
+        <path d="M0-17Q1-1 15 0 1 1 0 17-1 1-15 0-1-1 0-17Z" stroke-width="2"/>
+      </g>
+
+      <symbol id="at-home" viewBox="0 0 680 560">
+        <g stroke="#12233d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- The window frames a bridge and a skyline. -->
+          <g clip-path="url(#view)" stroke="none">
+            <path fill="#dcebff" d="M250 20h365v326H250z"/>
+            <circle cx="497" cy="131" r="52" fill="#ff8050"/>
+            <path fill="#fffefa" d="M253 124h86q-3-12-16-10-6-27-31-16-4-19-26-11zm152 45h66q-2-7-14-8-1-12-14-12-8 0-12 8-20-6-26 12zm110-21h98v-24q-11-7-24 2-21-19-34 9-23-6-40 13Z"/>
+            <path fill="#c0d6fb" d="M250 229q72-29 139 9t130-4q53-31 90-22v135H250Z"/>
+            <path fill="#94b6f4" d="M430 269v-48h14v-15h11v-5h11v36h12v-17h17v18h16v-37h7v-10h10v10h6v49h11v-23h16v12h12v-20h27v-23h13v147H430Z"/>
+            <path fill="#789fe8" d="M470 286v-35h15v-9h22v24h10v-42h15v-4h7v-25l10 9 11-9v66h11v-32h16v23h11v-21h11v104H462Z"/>
+            <path stroke="#f6f9ff" stroke-width="2" d="M546 219v28m7-28v28m26-11v18m-145-26v16m13-28v28m11-32v32"/>
+            <path fill="#81acf3" d="M252 272h356v80H252z"/>
+            <path stroke="#d6e8ff" stroke-width="2" d="M425 286h42m51-3h56m-137 28h44m67 14h60m-103-24h36m-190 36h98m-9-12h32"/>
+            <g stroke="#4068bf" stroke-width="2.3">
+              <path d="M250 254h247m-248 5h260M276 258v24m59-24v21m104-21v31m42-31v29"/>
+              <path d="M260 184q66 122 132 0 22 61 112 70M390 185h7v98h-7z" fill="none"/>
+              <path d="M320 244v10m14-10v10m13-13v13m12-18v18m11-28v28m10-42v42m27-48v48m12-34v34m12-24v24m12-17v17m13-12v12m14-5v5" stroke-width="1.6"/>
+            </g>
+            <path d="M341 26h25l-99 198h-25zm29 0h10l-63 126h-10z" fill="white" opacity=".45"/>
+          </g>
+          <path d="M258 345V204a174 174 0 0 1 348 0v141Z" stroke="#536e9e" stroke-width="2.5"/>
+          <path d="M432 32v313M260 179h344" stroke="#536e9e" stroke-width="7"/>
+          <path d="M433 32v313M260 180h344" stroke="#fffefa" stroke-width="4"/>
+          <rect x="246" y="340" width="374" height="12" rx="4" fill="white" stroke="#536e9e" stroke-width="2.5"/>
+          <path stroke="#9eafc7" stroke-width="2" d="M26 410h628M50 397h585"/>
+          <ellipse cx="346" cy="465" rx="298" ry="69" fill="#dbe7fe" stroke="none"/>
+          <ellipse cx="346" cy="465" rx="275" ry="56" stroke="#a7c3fc" stroke-width="2"/>
+          <!-- A potted plant. -->
+          <ellipse cx="101" cy="454" rx="65" ry="11" fill="#a8c0ef" stroke="none"/>
+          <path d="M102 377Q99 321 78 260m26 103q8-32 39-49m-44 44q-20-35-55-38m56 4q15-45 34-56"/>
+          <path fill="#427bed" d="M87 296q-47-3-43-69 59 8 43 69ZM111 303q-8-46 36-55 1 47-36 55ZM82 339q-39 12-62-30 37-14 62 30ZM115 351q5-47 50-44-5 44-50 44Z"/>
+          <path stroke-width="2.4" d="M87 295l-25-43m48 53 24-38M83 340l-44-22m76 33 32-29"/>
+          <path fill="#fffefa" d="M61 372h79l-10 65q0 18-27 18-31 0-32-17Z"/>
+          <path fill="#c6d8ff" stroke="none" d="M126 381h12l-9 57q-2 15-24 15 12-6 14-21Z"/>
+          <rect x="57" y="365" width="87" height="18" rx="6" fill="white"/>
+          <path stroke-width="2" d="M79 396l4 32m9-32 2 32"/>
+          <!-- Round side table, books and mug. -->
+          <ellipse cx="527" cy="469" rx="119" ry="18" fill="#a8c0ef" stroke="none"/>
+          <path d="M471 353l-14 108q-7 7-14 0l7-116m136 5 22 116q8 5 14-2l-16-121m-84 14 5 134q-7 8-15 0l-11-131" fill="#b67b51"/>
+          <path d="M423 335v15c0 36 217 36 217 0v-15" fill="#f0b379"/>
+          <ellipse cx="531.5" cy="335" rx="108.5" ry="26" fill="#ffdbad"/>
+          <path stroke="#cf8850" stroke-width="1.8" d="M455 340q28 8 65 8m9-28q54 0 83 12"/>
+          <g stroke-width="2.4">
+            <path fill="#2859de" d="M532 317l46-12 36 10-1 16-44 10-37-9Z"/>
+            <path fill="white" d="M569 328l43-10v10l-43 10Z"/>
+            <path fill="#fffefa" d="M536 305l33-10 42 9v12l-34 10-41-9Z"/>
+            <path fill="#a7c7ff" d="M536 305l33-10 42 9-34 10Z"/>
+            <path d="M577 314v12m-8 1v11"/>
+          </g>
+          <ellipse cx="487" cy="334" rx="31" ry="6" fill="#de9660" stroke="none"/>
+          <path d="M498 291c35-13 36 32 1 29v-9c21 0 22-19 0-12Z" fill="#ff6a37"/>
+          <path d="M454 285h50l-2 34q-1 16-22 16-23 0-24-16Z" fill="#ff6a37"/>
+          <ellipse cx="479" cy="285" rx="25" ry="6" fill="#ffcbb2"/>
+          <path d="M464 299l1 14" stroke="#ffd4ba" stroke-width="4"/>
+          <path d="M476 266q-7-8 0-17t-1-18m13 34q-5-5 1-11t0-12" stroke="#fdfdfc" stroke-width="2.7"/>
+          <!-- Robot. -->
+          <ellipse cx="264" cy="492" rx="124" ry="19" fill="#8dafea" stroke="none"/>
+          <g stroke-width="3.7">
+            <path d="M258 293q28-27 57-3l13 80-39 8Z" fill="#fff"/>
+            <path d="M273 311l10 62 18-1-7-55Z" fill="#a8c9fc" stroke="none"/>
+            <circle cx="308" cy="377" r="21" fill="#203756"/>
+            <path d="M287 374q14-11 42-6l-6 95-35-1Z" fill="#fff"/>
+            <path d="M290 382l12 2 3 66-14 4Z" fill="#bcd5fd" stroke="none"/>
+            <path d="M288 449h34l3 17h-40Z" fill="#314f78"/>
+            <path d="M285 460q22-8 43 2l38 10q12 3 10 16-43 9-98 0Z" fill="white"/>
+            <path d="M278 484q50 6 98 0v8q-48 9-98 0Z" fill="#162f54"/>
+            <path d="M212 293l42 10-10 78-40 1-10-55q-3-23 18-34Z" fill="white"/>
+            <path d="M196 319l17-9 8 64-17 2Z" fill="#c2d9ff" stroke="none"/>
+            <circle cx="224" cy="383" r="23" fill="#203756"/>
+            <path d="M204 381q20-11 43 3l-21 85-35-5Z" fill="#fff"/>
+            <path d="M206 387l10-2-13 76-10 1Z" stroke="none" fill="#c2d9ff"/>
+            <path d="M202 434l29 5m-25-14 27 4m63-2h24m-23 9h22" stroke-width="2.5"/>
+            <path d="M192 453l36 5-2 14-40-2Z" fill="#334f77"/>
+            <path d="M185 466q26-6 45 4l30 12q11 4 9 17-47 9-96-2Z" fill="white"/>
+            <path d="M174 491q50 10 95 3v8q-44 10-96-2Z" fill="#162f54"/>
+            <path d="M195 473l13 3m107-8 10 2" stroke="#5183ec" stroke-width="5"/>
+            <!-- Hip and torso joints. -->
+            <path d="M203 272h103l4 37-30 16-67-11-16-15Z" fill="#fdfefe"/>
+            <path d="M211 272h92l-3 20-34 8-56-9Z" fill="#315cba"/>
+            <ellipse cx="213" cy="303" rx="15" ry="17" fill="#1b3658"/>
+            <circle cx="213" cy="303" r="6" fill="#a7c7ff" stroke-width="2"/>
+            <path d="M225 242l70 3 4 38q-34 14-81-2Z" fill="#233c5d"/>
+            <path d="M237 268q25 8 58 2m-55 8q21 6 52 1" stroke="#7995bc" stroke-width="2"/>
+            <!-- Far arm and open hand. -->
+            <path d="M298 177q20-11 36 4l30 47-28 21-34-35Z" fill="white"/>
+            <path d="M312 209l22-12 9 13-23 13Z" fill="#3267df"/>
+            <circle cx="350" cy="238" r="19" fill="#203756"/>
+            <circle cx="350" cy="238" r="8" fill="#82a6e9"/>
+            <path d="M354 221l51 8 3 30-46 1q-15-21-8-39Z" fill="#fff"/>
+            <path d="M360 251l46-6v12l-43 1Z" fill="#bad4fc" stroke="none"/>
+            <path d="M399 227l14 2 1 30h-12Z" fill="#2752be"/>
+            <g stroke-width="3">
+              <path d="M412 232l9-1 10-12q5-5 8 1l-4 13 16 4-7 24-17 2-15-7Z" fill="white"/>
+              <path d="M433 232l16 2 11 9q4 6-3 8l-12-7-11-1m-2 1 14 1 8 11q1 6-5 5l-9-7-10-1m-1 0 12 2 5 8q0 5-5 4l-7-5-6-1" fill="#c7dcff"/>
+              <path d="M446 235l-3 8m-2 4-4 6" stroke-width="2"/>
+            </g>
+            <path d="M242 151h49v33h-49z" fill="#243f66"/>
+            <path d="M202 193q3-22 43-23 26 15 49-1 32 4 33 20l-15 56q-6 12-20 15l-42 2-33-13Z" fill="white"/>
+            <path d="M213 206l29 6 9 35q23 8 56-1l-11 11-46 3-30-13Z" fill="#b5d0fb" stroke="none"/>
+            <path d="M249 177q25 18 51 0l-2 9q-20 16-44 2Z" fill="#3267df" stroke-width="2.5"/>
+            <path d="M268 226h25m-22 8h18" stroke="#9bb8e1" stroke-width="2.4"/>
+            <path fill="#214ed2" stroke="none" d="M276 205l10-8 9 8v10h-19Z"/>
+            <rect x="280" y="205" width="11" height="5" rx="2.5" fill="white" stroke="none"/>
+            <rect x="261" y="253" width="34" height="12" rx="5" fill="#1b3456"/>
+            <circle cx="285" cy="259" r="2.7" fill="#91d8fa" stroke="none"/>
+            <!-- Near arm. -->
+            <path d="M195 183q19-18 39 2l9 18-24 53-44-11Z" fill="#fff"/>
+            <path d="M186 215l38 16-6 14-38-16Z" fill="#3472ed" stroke-width="2.8"/>
+            <ellipse cx="208" cy="197" rx="20" ry="21" fill="#e0ecff"/>
+            <ellipse cx="208" cy="197" rx="11" ry="12" fill="#376aed" stroke-width="3"/>
+            <circle cx="208" cy="197" r="4" fill="white" stroke="none"/>
+            <circle cx="195" cy="253" r="18" fill="#233e63"/>
+            <path d="M174 254q24-1 41 11l-13 56-32-4Z" fill="white"/>
+            <path d="M177 258l8 1-4 57-10-1Z" fill="#b9d2ff" stroke="none"/>
+            <path d="M171 300l34 4-3 14-32-4Z" fill="#2856c6"/>
+            <path d="M173 316l26 3-1 13-26-2Z" fill="#233e63"/>
+            <g fill="#fff" stroke-width="3">
+              <path d="M171 325l23 3q12 6 14 20l-2 10q-5 3-8-3l-4-10-2 12-22-2-6-15Z"/>
+              <path d="M166 342l-2 11 7 12q5 4 8-1l-4-13 2-8m0 2-1 10 5 13q6 5 8-1l-3-13 1-8m0 1v10l5 9q6 1 6-4l-2-8-2-9"/>
+            </g>
+            <!-- Helmet and visor. -->
+            <g transform="rotate(7 268 110)">
+              <path d="M204 91q8-41 59-44 53-2 73 32 11 21 1 55-7 24-31 28l-58-1q-40-3-47-39Z" fill="#fff"/>
+              <path d="M209 124q8 12 29 9 28 22 92 8-11 20-36 19l-45-1q-32-1-40-35Z" fill="#bed6ff" stroke="none"/>
+              <path d="M227 76q14-19 49-18" stroke="#bbd2f7" stroke-width="5"/>
+              <path d="M239 102q2-25 38-26l46 1q21 1 21 30-1 35-34 36l-37-1q-37-2-34-40Z" fill="#162943"/>
+              <path d="M251 103q0-16 24-18h42" stroke="#34516f" stroke-width="5"/>
+              <path d="M277 105v11m46-11v10" stroke="#87ddff" stroke-width="8"/>
+              <ellipse cx="217" cy="111" rx="20" ry="25" fill="#3868e3"/>
+              <ellipse cx="217" cy="111" rx="10" ry="14" fill="#bfdcff" stroke-width="2.8"/>
+              <rect x="278" y="60" width="26" height="8" rx="4" fill="#25456a" stroke-width="2.3"/>
+              <circle cx="297" cy="64" r="2" fill="#72d4ff" stroke="none"/>
+            </g>
+          </g>
+          <g fill="#ff7841" stroke="#e85b2e">
+            <use href="#spark" transform="translate(149 104) scale(1.15)"/>
+            <use href="#spark" transform="translate(176 75) scale(.53)"/>
+          </g>
+          <path d="M384 166l7-17m4 24 15-9m-9 21 16-1" stroke="#234cce" stroke-width="4.5"/>
+          <use href="#spark" transform="translate(639 232) scale(.78)" fill="#2554d5" stroke="#2554d5"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+</body>
+</html>
