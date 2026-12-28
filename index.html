@@ -103,9 +103,18 @@
     .places p { font-size: 1rem; margin: .4rem 0 .8rem; }
     .places .link { margin-top: auto; color: var(--blue); font-size: .94rem; }
     #robot { background: var(--ink); color: white; border: 0; }
+    .robot-layout {
+      display: grid; grid-template-columns: 38fr 62fr; gap: 2.2rem 6%;
+      grid-template-areas: "photo intro" "photo specs";
+    }
+    .robot-photo {
+      grid-area: photo; place-self: center; display: block;
+      width: min(100%, 18rem); height: auto; border-radius: 1rem;
+    }
+    .robot-intro { grid-area: intro; align-self: end; }
     #robot .eyebrow { color: #afcaff; }
     #robot p { color: #c9d4e8; margin-top: 1.4rem; max-width: 22em; }
-    .specs { display: grid; grid-template-columns: 40% 1fr; border-top: 1px solid #42536b; }
+    .specs { grid-area: specs; align-self: start; display: grid; grid-template-columns: 40% 1fr; border-top: 1px solid #42536b; }
     .specs dt { color: #afcaff; padding-right: .8rem; }
     .specs dt, .specs dd { padding-block: 1.24rem; border-bottom: 1px solid #42536b; font-size: clamp(1rem, 1.28vw, 1.2rem); line-height: 1.45; overflow-wrap: anywhere; }
     #research { border: 0; }
@@ -155,6 +164,8 @@
       .places { margin-top: 2.7rem; }
       .places article { padding-right: 0; }
       .places svg.landmark { position: static; margin-bottom: .9rem; }
+      .robot-layout { grid-template-columns: 1fr; grid-template-areas: "intro" "photo" "specs"; gap: 2rem; }
+      .robot-photo { width: min(70%, 15rem); }
       .specs { grid-template-columns: 38% 1fr; }
       footer .bar { flex-wrap: wrap; padding-block: 1.65rem; min-height: auto; gap: 1.25rem; }
       footer .link { font-size: .94rem; }
@@ -315,12 +326,14 @@
 
     <!-- Robot. Each row pairs a component with a description. -->
     <section class="section" id="robot" aria-labelledby="robot-title">
-      <div class="wrap split">
-        <div>
+      <div class="wrap robot-layout">
+        <div class="robot-intro">
           <div class="eyebrow">Our robot</div>
           <h2 id="robot-title">Booster T2</h2>
           <p>Our humanoid sees the room from its head and waist. A camera at each wrist gives it a closer view as it reaches for an object.</p>
         </div>
+        <img class="robot-photo" src="assets/booster-t2.jpg" width="1000" height="1981"
+             alt="Our Booster T2 with Revo2 hands in the Austin lab" loading="lazy" decoding="async">
         <dl class="specs">
           <dt>Head and waist</dt><dd>RGB-D cameras for color and depth</dd>
           <dt>Wrists</dt><dd>Two RGB cameras, one per hand</dd>
@@ -376,7 +389,7 @@
     </div>
   </footer>
 
-  <!-- Inline artwork. The team portraits are the only separate image files. -->
+  <!-- Inline artwork. The team portraits and robot photo are in assets/. -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
       <symbol id="home-mark" viewBox="0 0 40 40">
