@@ -1,11 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f5">
   <title>LisTex United · RoboCup@Home</title>
-  <meta name="description" content="LisTex United is a RoboCup@Home team from Lisbon and Austin working on humanoid robots for everyday tasks at home.">
+  <meta name="description" content="Meet the LisTex United RoboCup@Home team from Austin and Lisbon. Watch our 2027 qualification video, read our team paper and explore our research projects.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%232444cf' d='M1 17 20 1l19 16v21H1z'/%3E%3Crect x='7' y='17' width='26' height='14' rx='7' fill='white'/%3E%3Cpath d='M15 23v2m10-2v2' stroke='%2313243e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     /* Site colors, type and spacing. No fonts, libraries or build tools required. */
@@ -78,6 +78,32 @@
     .split { display: grid; grid-template-columns: 42fr 58fr; gap: 5%; }
     .section h2 { margin-top: .38em; }
     .lead { max-width: 35em; font-size: clamp(1.3rem, 2vw, 1.85rem); line-height: 1.42; letter-spacing: -.032em; color: var(--ink); }
+    /* The poster links directly to YouTube. No player or third-party scripts load here. */
+    #robocup { background: var(--sky); border: 0; padding-block: clamp(3.25rem, 6vw, 5.75rem); }
+    .submission { display: grid; grid-template-columns: 43fr 57fr; align-items: center; gap: 6%; }
+    .submission h2 { font-size: clamp(2rem, 4.25vw, 3.95rem); }
+    .paper-link {
+      display: inline-flex; align-items: center; gap: .9rem; margin-top: 1.65rem;
+      color: var(--blue); font-size: 1.08rem; font-weight: 700; letter-spacing: -.02em;
+    }
+    .paper-link svg:first-child { width: 2.25rem; flex: none; }
+    .paper-link small { display: block; margin-top: .3em; font-weight: 500; color: var(--body); letter-spacing: 0; }
+    .paper-link:hover, .publication:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+    .past-event { margin-top: 2rem; border-top: 1px solid #aebed8; padding-top: 1.2rem; }
+    .past-event h3 { font-size: 1.18rem; letter-spacing: -.02em; }
+    .past-event p { margin-top: .4rem; font-size: 1rem; }
+    .past-event a, .people strong a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+    .film { position: relative; display: block; isolation: isolate; border-radius: 1rem; overflow: hidden; background: var(--ink); }
+    .film img { width: 100%; height: auto; display: block; transition: transform .35s; }
+    .film:hover img { transform: scale(1.035); }
+    .film-caption {
+      position: absolute; inset: auto 0 0; display: flex; gap: .8rem; align-items: center;
+      padding: 3rem 5% 4%; font-size: clamp(1rem, 1.4vw, 1.28rem); color: white; font-weight: 600; text-wrap: balance;
+      background: linear-gradient(transparent, rgb(7 21 45 / .85) 60%, rgb(7 21 45 / .95));
+    }
+    .play { width: 2.45em; height: 2.45em; color: var(--blue); flex: none; }
+    .film:hover .play { color: var(--ink); }
+    .film time { margin-left: auto; font-size: .88em; font-variant-numeric: tabular-nums; }
     #team { background: white; }
     .contact { margin-top: 1.35rem; font-size: 1.03rem; }
     .contact a { color: var(--blue); text-decoration: underline; text-underline-offset: .22em; }
@@ -118,19 +144,22 @@
     .specs dt { color: #afcaff; padding-right: .8rem; }
     .specs dt, .specs dd { padding-block: 1.24rem; border-bottom: 1px solid #42536b; font-size: clamp(1rem, 1.28vw, 1.2rem); line-height: 1.45; overflow-wrap: anywhere; }
     #research { border: 0; }
-    details { border-bottom: 1px solid var(--rule); }
-    details:first-child { border-top: 1px solid var(--rule); }
-    summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; list-style: none; cursor: pointer; padding-block: 1.5rem; font-size: clamp(1.25rem, 1.9vw, 1.78rem); font-weight: 600; letter-spacing: -.035em; }
-    summary::-webkit-details-marker { display: none; }
-    summary:hover, details[open] summary { color: var(--blue); }
-    summary::after { content: "+"; font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--blue); }
-    details[open] summary::after { content: "−"; }
-    details p { padding: 0 2rem 1.65rem 0; max-width: 38em; }
-    #robocup { background: var(--sky); border-top: 0; }
-    #robocup .link { margin-top: 1.35rem; color: var(--blue); }
+    .projects p { margin-top: .7rem; font-size: clamp(1.04rem, 1.26vw, 1.15rem); }
+    .projects .link { color: var(--blue); font-size: 1.16rem; letter-spacing: -.02em; }
+    #publications { background: white; }
+    .papers { list-style: none; padding: 0; }
+    .projects article + article, .papers li + li { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 2rem; }
+    .publication { display: grid; grid-template-columns: 1fr auto; gap: .65rem 1.5rem; }
+    .venue { grid-column: 1 / -1; font-size: .88rem; color: var(--blue); font-weight: 700; letter-spacing: .06em; }
+    .publication strong { font-size: clamp(1.24rem, 1.85vw, 1.65rem); line-height: 1.22; letter-spacing: -.026em; }
+    .publication .icon { color: var(--blue); font-size: 1.25rem; margin-top: .17rem; }
+    .papers p { margin: .7rem 2.5rem 0 0; font-size: 1rem; }
     footer .bar { gap: 2rem; min-height: 7rem; }
     footer .brand { font-size: 1.14rem; }
     footer .mark { width: 1.9rem; }
+    .back-to-top .icon { rotate: 180deg; }
+    .back-to-top:hover .icon { transform: translateY(3px); }
+    .artwork { position: absolute; overflow: hidden; }
 
     @media (max-width: 1060px) {
       .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -139,6 +168,8 @@
     }
     @media (max-width: 920px) {
       .bar { gap: 1.5rem; }
+      .submission { gap: 4%; grid-template-columns: 46fr 54fr; }
+      .paper-link { font-size: 1rem; gap: .6rem; }
       .hero { grid-template-columns: 45fr 55fr; }
       .scene { width: 109%; margin-left: -4%; }
       .actions { gap: 1.15rem; }
@@ -152,9 +183,9 @@
       .site-header .brand { margin-inline: auto; }
       .brand { font-size: 1.18rem; gap: .45rem; }
       .mark { width: 2rem; }
-      nav { order: 1; width: 100%; justify-content: space-between; gap: 0; margin-top: .5rem; }
-      nav a { font-size: .92rem; padding-block: 1rem; }
-      .hero, .split { grid-template-columns: 1fr; gap: 2rem; }
+      nav { order: 1; width: 100%; justify-content: space-between; gap: .3rem; flex-wrap: wrap; margin-top: .5rem; }
+      nav a { font-size: clamp(.78rem, 3.85vw, .92rem); letter-spacing: -.01em; padding-block: 1rem; }
+      .hero, .split, .submission { grid-template-columns: 1fr; gap: 2rem; }
       .hero { padding-block: 2.7rem 2.15rem; gap: 1.6rem; }
       h1 { font-size: clamp(4.65rem, 18.6vw, 7rem); }
       .intro p { max-width: 29em; }
@@ -178,6 +209,10 @@
       .roster h3 { margin-bottom: 1.2rem; }
     }
     @media (max-width: 500px) {
+      .film-caption { font-size: .94rem; gap: .55rem; padding: 2rem 4% 4%; }
+      .play { width: 2em; height: 2em; }
+      .publication { column-gap: .65rem; }
+      .papers p { margin-right: 0; }
       .places { grid-template-columns: 1fr; gap: 1.8rem; }
       .places article { padding-right: 5rem; }
       .places svg.landmark { width: 4.65rem; position: absolute; right: 0; top: 1.2rem; }
@@ -190,7 +225,6 @@
       .button, .link { font-size: .89rem; }
       .button { padding-inline: .86rem; }
       .actions { gap: .8rem; }
-      nav a { font-size: .86rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -200,9 +234,8 @@
 </head>
 
 <body id="top">
-  <!-- Editing guide: The visible text and links are below. The illustration is at the end.
-       Copy an <article> for another location or a <details> block for a research topic.
-       Add a section id and a matching link in the navigation for a new page section. -->
+  <!-- Visible text and links are below. Artwork is at the end.
+       Copy an article for a project or a list item for a publication. -->
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap bar">
@@ -211,10 +244,11 @@
         LisTex United
       </a>
       <nav aria-label="Sections">
+        <a href="#robocup">RoboCup</a>
         <a href="#team">Team</a>
         <a href="#robot">Robot</a>
         <a href="#research">Research</a>
-        <a href="#robocup">RoboCup</a>
+        <a href="#publications">Publications</a>
       </nav>
     </div>
   </header>
@@ -236,6 +270,39 @@
       </svg>
     </section>
 
+    <!-- Public submission. Keep the PDF, video, poster and duration together when updating the season. -->
+    <section class="section" id="robocup" aria-labelledby="robocup-title">
+      <div class="wrap submission">
+        <div>
+          <div class="eyebrow">2027 qualification · First call</div>
+          <h2 id="robocup-title">RoboCup@Home</h2>
+          <a class="paper-link" href="https://irsgroup.isr.tecnico.ulisboa.pt/wp-content/uploads/2026/12/LisTex_United_Home_2027_Team_Description_Paper.pdf">
+            <svg aria-hidden="true" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path d="M5 2h16l11 11v26a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z" fill="white"/>
+              <path d="M21 2v11h11M9 20h16M9 26h16M9 32h10"/>
+            </svg>
+            <span>Team description paper <small>2027 · PDF</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <div class="past-event" id="incheon-2026">
+            <h3>Incheon 2026</h3>
+            <p>We brought LOLA, our Booster T1, to the RoboCup@Home Open Platform League. Our <a href="https://irsgroup.isr.tecnico.ulisboa.pt/wp-content/uploads/2026/03/UT_Austin_Villa_Home_2026_Team_Description_Paper.pdf">2026 team paper</a> describes the robot and our work on planning from spoken instructions.</p>
+          </div>
+        </div>
+        <a class="film" href="https://www.youtube.com/watch?v=uVaU_R5xol8">
+          <img src="assets/qualification-2027.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <span class="film-caption">
+            <svg class="play" aria-hidden="true" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="20" fill="white"/>
+              <path d="M16 12v16l12-8Z" fill="currentColor"/>
+            </svg>
+            Watch the qualification video
+            <time datetime="PT9M34S">9:34</time>
+          </span>
+        </a>
+      </div>
+    </section>
+
     <!-- Team and partner institutions. -->
     <section class="section" id="team" aria-labelledby="team-title">
       <div class="wrap">
@@ -246,7 +313,7 @@
           </div>
           <div>
             <p class="lead">Our students and researchers at UT Austin and Técnico Lisboa develop software for the Booster T2. We test it in a mock apartment in Austin.</p>
-            <p class="contact">Contact the team at <a href="mailto:zsm@utexas.edu">zsm@utexas.edu</a></p>
+            <p class="contact">For RoboCup@Home, contact our team lead, Lain Mustafaoglu, at <a href="mailto:zsm@utexas.edu">zsm@utexas.edu</a>.</p>
           </div>
         </div>
 
@@ -286,7 +353,7 @@
           <ul class="people" role="list">
             <li>
               <img class="portrait-top" src="assets/team/peter-stone.webp" width="200" height="300" alt="" loading="lazy" decoding="async">
-              <p><strong>Peter Stone</strong>Professor<br>UT Austin</p>
+              <p><strong><a href="https://www.cs.utexas.edu/~pstone/">Peter Stone</a></strong>Professor, UT Austin<br>EXPLOR-HODOR co-PI</p>
             </li>
             <li>
               <img src="assets/team/justin-hart.webp" width="225" height="225" alt="" loading="lazy" decoding="async">
@@ -294,11 +361,11 @@
             </li>
             <li>
               <img src="assets/team/bruno-martins.webp" width="400" height="400" alt="" loading="lazy" decoding="async">
-              <p><strong>Bruno Martins</strong>Associate professor<br>Técnico Lisboa</p>
+              <p><strong><a href="https://www.hlt.inesc-id.pt/w/Bruno_Martins">Bruno Martins</a></strong>Associate professor, Técnico Lisboa<br>EXPLOR-HODOR principal investigator</p>
             </li>
             <li>
               <img src="assets/team/pedro-lima.webp" width="560" height="771" alt="" loading="lazy" decoding="async">
-              <p><strong>Pedro Lima</strong>Professor<br>Técnico Lisboa</p>
+              <p><strong><a href="https://isr.tecnico.ulisboa.pt/author/pedromanuelurbanoalmeida/">Pedro Lima</a></strong>Professor, Técnico Lisboa<br>EXPLOR-HODOR PI at ISR Lisboa</p>
             </li>
             <li>
               <img src="assets/team/duarte-santos.webp" width="560" height="560" alt="" loading="lazy" decoding="async">
@@ -343,41 +410,51 @@
       </div>
     </section>
 
-    <!-- Research. Use "open" on the topic to show first. -->
+    <!-- Joint research projects. -->
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="wrap split">
         <div>
-          <div class="eyebrow">Research</div>
-          <h2 id="research-title">What we work on</h2>
+          <div class="eyebrow">Austin &amp; Lisbon</div>
+          <h2 id="research-title">Research projects</h2>
         </div>
-        <div>
-          <details open>
-            <summary>Whole-body manipulation</summary>
-            <p>Where should a humanoid stand to reach a cup at the back of a table? We study how to plan the steps, reach and grasp together, taking into account how the robot balances as it moves.</p>
-          </details>
-          <details>
-            <summary>Learning from physical interaction</summary>
-            <p>We train humanoids in simulation using human motion and examples of robots handling objects. We’re testing whether the same policy can adapt to different objects and tasks without retraining for each one.</p>
-          </details>
-          <details>
-            <summary>Perception and navigation</summary>
-            <p>We combine camera images, depth measurements and room maps to find objects and plan a path to them. At the table, the robot needs to distinguish a cup from the objects around it and find space for its fingers.</p>
-          </details>
+        <div class="projects">
+          <article id="explor-hodor">
+            <h3><a class="link" href="https://irsgroup.isr.tecnico.ulisboa.pt/explor-hodor/">EXPLOR-HODOR <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>In our current project, we study how a robot can explain a decision using what it sees and change its plan when someone corrects it.</p>
+          </article>
+          <article id="fomo-hodor">
+            <h3><a class="link" href="https://irsgroup.isr.tecnico.ulisboa.pt/fomo-hodor/">FOMO-HODOR <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>Our first joint project explored how language models can turn a request like “clear the table” into actions a robot can carry out in an unfamiliar kitchen.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Competition. Add public videos and team papers here. -->
-    <section class="section" id="robocup" aria-labelledby="robocup-title">
+    <!-- Related papers by team members, newest first. -->
+    <section class="section" id="publications" aria-labelledby="publications-title">
       <div class="wrap split">
         <div>
-          <div class="eyebrow">Competition</div>
-          <h2 id="robocup-title">RoboCup@Home</h2>
+          <div class="eyebrow">By team members</div>
+          <h2 id="publications-title">Related publications</h2>
         </div>
-        <div>
-          <p class="lead">RoboCup@Home tests service robots in a furnished apartment. We’re preparing for the 2027 season with tasks such as welcoming visitors, finding household items and moving objects between rooms.</p>
-          <a class="link" href="https://athome.robocup.org/">Visit RoboCup@Home <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-        </div>
+        <ul class="papers" role="list">
+          <li>
+            <a class="publication" href="https://arxiv.org/abs/2603.03704">
+              <span class="venue">ICRA 2026</span>
+              <strong>Large-Language-Model-Guided State Estimation for Partially Observable Task and Motion Planning</strong>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+            <p>Yoonwoo Kim, Raghav Arora, Roberto Martín-Martín, Peter Stone, Ben Abbatematteo and Yoonchang Sung</p>
+          </li>
+          <li>
+            <a class="publication" href="https://afonsocerto.com/publication/2025-02-28-iros2025-llm-planning">
+              <span class="venue">IROS 2025</span>
+              <strong>Large Language Model-Based Robot Task Planning from Voice Command Transcriptions</strong>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+            <p>Afonso Certo, Bruno Martins, Carlos Azevedo and Pedro U. Lima</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
@@ -385,12 +462,13 @@
   <footer>
     <div class="wrap bar">
       <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#home-mark"/></svg> LisTex United</a>
-      <a class="link" href="#top">Back to top <svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
+      <a class="link" href="https://athome.robocup.org/">RoboCup@Home <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="link back-to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
     </div>
   </footer>
 
   <!-- Inline artwork. The team portraits and robot photo are in assets/. -->
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <svg class="artwork" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
     <defs>
       <symbol id="home-mark" viewBox="0 0 40 40">
         <path fill="var(--blue)" d="M1 18Q1 16 4 14L18 2Q20 0 22 2L36 14Q39 16 39 18V34Q39 38 35 38H5Q1 38 1 34Z"/>
