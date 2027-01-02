@@ -92,7 +92,7 @@
     .past-event { margin-top: 2rem; border-top: 1px solid #aebed8; padding-top: 1.2rem; }
     .past-event h3 { font-size: 1.18rem; letter-spacing: -.02em; }
     .past-event p { margin-top: .4rem; font-size: 1rem; }
-    .past-event a, .people strong a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+    .past-event a, .people strong a, .project-credits a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
     .film { position: relative; display: block; isolation: isolate; border-radius: 1rem; overflow: hidden; background: var(--ink); }
     .film img { width: 100%; height: auto; display: block; transition: transform .35s; }
     .film:hover img { transform: scale(1.035); }
@@ -146,6 +146,8 @@
     #research { border: 0; }
     .projects p { margin-top: .7rem; font-size: clamp(1.04rem, 1.26vw, 1.15rem); }
     .projects .link { color: var(--blue); font-size: 1.16rem; letter-spacing: -.02em; }
+    .project-credits { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; margin-top: 1.1rem; line-height: 1.45; }
+    .project-credits dt { font-weight: 600; }
     #publications { background: white; }
     .papers { list-style: none; padding: 0; }
     .projects article + article, .papers li + li { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 2rem; }
@@ -313,7 +315,7 @@
           </div>
           <div>
             <p class="lead">Our students and researchers at UT Austin and Técnico Lisboa develop software for the Booster T2. We test it in a mock apartment in Austin.</p>
-            <p class="contact">For RoboCup@Home, contact our team lead, Lain Mustafaoglu, at <a href="mailto:zsm@utexas.edu">zsm@utexas.edu</a>.</p>
+            <p class="contact">Lain Mustafaoglu leads our RoboCup@Home team (<a href="mailto:zsm@utexas.edu">zsm@utexas.edu</a>). Bruno Martins is the principal investigator for <a href="#explor-hodor">EXPLOR-HODOR</a>, our current research project.</p>
           </div>
         </div>
 
@@ -323,7 +325,7 @@
           <ul class="people" role="list">
             <li>
               <img src="assets/team/lain-mustafaoglu.jpg" width="1024" height="995" alt="" loading="lazy" decoding="async">
-              <p><strong>Lain Mustafaoglu</strong><span class="role">Team lead</span><br>PhD student<br>UT Austin</p>
+              <p><strong>Lain Mustafaoglu</strong><span class="role">RoboCup@Home team lead</span><br>PhD student<br>UT Austin</p>
             </li>
             <li>
               <img src="assets/team/yoonwoo-kim.webp" width="560" height="777" alt="" loading="lazy" decoding="async">
@@ -351,21 +353,21 @@
         <div class="roster">
           <h3>Faculty and research staff</h3>
           <ul class="people" role="list">
-            <li>
+            <li id="peter-stone">
               <img class="portrait-top" src="assets/team/peter-stone.webp" width="200" height="300" alt="" loading="lazy" decoding="async">
-              <p><strong><a href="https://www.cs.utexas.edu/~pstone/">Peter Stone</a></strong>Professor, UT Austin<br>EXPLOR-HODOR co-PI</p>
+              <p><strong><a href="https://www.cs.utexas.edu/~pstone/">Peter Stone</a></strong><span class="role">EXPLOR-HODOR co-PI</span><br>Professor, UT Austin</p>
             </li>
             <li>
               <img src="assets/team/justin-hart.webp" width="225" height="225" alt="" loading="lazy" decoding="async">
               <p><strong>Justin Hart</strong>Assistant professor<br>UT Austin</p>
             </li>
-            <li>
+            <li id="bruno-martins">
               <img src="assets/team/bruno-martins.webp" width="400" height="400" alt="" loading="lazy" decoding="async">
-              <p><strong><a href="https://www.hlt.inesc-id.pt/w/Bruno_Martins">Bruno Martins</a></strong>Associate professor, Técnico Lisboa<br>EXPLOR-HODOR principal investigator</p>
+              <p><strong><a href="https://www.hlt.inesc-id.pt/w/Bruno_Martins">Bruno Martins</a></strong><span class="role">EXPLOR-HODOR principal investigator</span><br>Associate professor, Técnico Lisboa</p>
             </li>
-            <li>
+            <li id="pedro-lima">
               <img src="assets/team/pedro-lima.webp" width="560" height="771" alt="" loading="lazy" decoding="async">
-              <p><strong><a href="https://isr.tecnico.ulisboa.pt/author/pedromanuelurbanoalmeida/">Pedro Lima</a></strong>Professor, Técnico Lisboa<br>EXPLOR-HODOR PI at ISR Lisboa</p>
+              <p><strong><a href="https://isr.tecnico.ulisboa.pt/author/pedromanuelurbanoalmeida/">Pedro Lima</a></strong><span class="role">EXPLOR-HODOR PI at ISR Lisboa</span><br>Professor, Técnico Lisboa</p>
             </li>
             <li>
               <img src="assets/team/duarte-santos.webp" width="560" height="560" alt="" loading="lazy" decoding="async">
@@ -420,7 +422,12 @@
         <div class="projects">
           <article id="explor-hodor">
             <h3><a class="link" href="https://irsgroup.isr.tecnico.ulisboa.pt/explor-hodor/">EXPLOR-HODOR <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p>In our current project, we study how a robot can explain a decision using what it sees and change its plan when someone corrects it.</p>
+            <p><strong>Explanation and Observation for Humanoid Domestic Robots.</strong> We study how a robot can explain its choices using what it sees and change its plan when someone corrects it.</p>
+            <dl class="project-credits" aria-label="EXPLOR-HODOR investigators">
+              <dt>Principal investigator</dt><dd><a href="#bruno-martins">Bruno Martins</a> (INESC-ID)</dd>
+              <dt>Co-PI</dt><dd><a href="#peter-stone">Peter Stone</a> (UT Austin)</dd>
+              <dt>PI at ISR Lisboa</dt><dd><a href="#pedro-lima">Pedro Lima</a></dd>
+            </dl>
           </article>
           <article id="fomo-hodor">
             <h3><a class="link" href="https://irsgroup.isr.tecnico.ulisboa.pt/fomo-hodor/">FOMO-HODOR <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
